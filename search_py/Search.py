@@ -6,6 +6,7 @@ import TrieNode
 class Search:
     def __init__(self):
             self.trie = TrieNode.TrieNode()
+
     def createTrie(self, words):
         # create trie data structure with words
         trie = self.trie
@@ -31,6 +32,7 @@ class Search:
         if trie.end:
             return True
         return False
+
     def search(self, word: str) -> bool:
         cur = self.trie
         return self.search_helper(word, cur)
@@ -61,14 +63,16 @@ class Search:
                 word_list.append(node.word)
             for k, v in node.children.items():
                 queue.append((v, depth + 1))
-        return word_list      
+        return word_list 
 
-        
+    def find_matches(self, pattern):
+        pass
+
+
     def backtrack(self, trie, visited, r, c, board):
         visited.add((r,c))
         # print(trie.children)
         if trie.end:
-            
             self.words.add(trie.word)
         # print(trie.children)
         # look all directions that aren't visited
